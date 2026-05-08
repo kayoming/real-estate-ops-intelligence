@@ -1,56 +1,64 @@
----
-
-## Project 2: CRM Lead Scoring Dashboard
+# Sydney Rental Market Dashboard
 
 ## Overview
 
-This module builds a real estate CRM lead scoring prototype using synthetic lead data.
+This project analyses NSW rental bond lodgement data to explore weekly rent patterns by postcode, dwelling type, and number of bedrooms.
 
-The goal is to help property operations and sales teams prioritise incoming enquiries based on CRM signals such as timeline, budget, inspection intent, pre-approval status, and target suburb match.
+The dashboard is designed as a practical decision-support tool for real estate, property operations, and leasing teams.
 
 ## Business Problem
 
-Real estate teams often receive enquiries from multiple channels such as Domain, REA, agency websites, Facebook, Instagram, and referrals.
+Real estate teams often need to benchmark rental prices across different areas before making pricing or leasing decisions.
 
-Not every lead has the same value or urgency. Some leads are ready to inspect or apply immediately, while others are only browsing.
-
-Without a scoring workflow, agents may treat all enquiries equally and miss high-intent leads.
+However, raw rental data is difficult to interpret directly. It usually needs to be cleaned, grouped, filtered, and summarised before it can support business decisions.
 
 ## Solution
 
-This project creates a rule-based CRM lead scoring workflow.
+This project transforms NSW rental bond lodgement data into an interactive Streamlit dashboard.
 
-Each lead receives:
+The dashboard allows users to:
 
-- Lead score
-- Priority level: High, Medium, or Low
-- Recommended follow-up action
+- View median weekly rent by postcode
+- Compare average and median weekly rent
+- Identify the most expensive postcodes
+- Identify the most affordable postcodes
+- Compare rent by dwelling type
+- Compare rent by number of bedrooms
+- Filter the data by postcode, dwelling type, and bedrooms
+- Review lodgement count as a basic rental activity indicator
 
-## Synthetic Dataset
+## Dataset
 
-The synthetic CRM dataset includes the following columns:
+The project uses NSW Rental Bond Lodgement Data.
 
-- lead_id
-- created_date
-- name
-- channel
-- lead_type
-- suburb
-- budget
-- property_type
-- timeline
-- inspection_requested
-- pre_approved
-- message
+The raw Excel file used in this project contains the following columns:
 
-## Lead Scoring Logic
+- Lodgement Date
+- Postcode
+- Dwelling Type
+- Bedrooms
+- Weekly Rent
 
-The lead score is calculated using the following weighted rule:
+## Project Structure
 
 ```text
-Lead Score =
-0.30 * timeline_score
-+ 0.25 * budget_score
-+ 0.20 * inspection_score
-+ 0.15 * pre_approval_score
-+ 0.10 * location_score
+real-estate-ops-intelligence/
+│
+├── app/
+│   └── streamlit_app.py
+│
+├── data/
+│   ├── raw/
+│   │   └── rentalbond_lodgements_march_2026.xlsx
+│   └── processed/
+│       └── rental_market_processed.csv
+│
+├── src/
+│   └── data_processing.py
+│
+├── screenshots/
+│
+├── analysis_test.py
+├── check_data.py
+├── prepare_data.py
+└── README.md
